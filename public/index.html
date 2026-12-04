@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StrideBanking — IDV &amp; AML Monitor Quickstart</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 28px 16px; }
+      .wrap { max-width: 960px; margin: 0 auto; display: grid; gap: 20px; }
+      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; }
+      .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+      input { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+      button { border: 0; border-radius: 8px; padding: 9px 14px; font-weight: 600; cursor: pointer; font-size: 12px; }
+      .primary { background: #059669; color: #fff; }
+      .dark { background: #0f172a; color: #fff; }
+      .sec { background: #e2e8f0; color: #0f172a; }
+      pre { background: #0f172a; color: #6ee7b7; padding: 12px; border-radius: 8px; font-size: 12px; overflow: auto; max-height: 260px; }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+      th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <h1 style="margin:0;font-size:20px;">StrideBanking — Identity Verification &amp; Watchlist Monitor</h1>
+        <p style="font-size:13px;color:#64748b;margin-top:4px;">
+          Egyptian National ID KYC · TrustIndex Scoring · Documentary OCR Step-Up · AML/PEP Monitor
+        </p>
+
+        <div class="grid" style="margin-top:14px;">
+          <input id="fullName" value="Ahmed Mohamed Hassan" placeholder="Full Name" />
+          <input id="nationalId" value="29501011234567" placeholder="National ID (14 digits)" />
+          <input id="dateOfBirth" value="1995-01-01" placeholder="YYYY-MM-DD" />
+          <input id="email" value="ahmed@fintech.eg" placeholder="Email" />
+          <input id="phoneNumber" value="+201001234567" placeholder="Phone (+20...)" />
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+          <button class="primary" onclick="startIdv()">1. Start IDV Session</button>
+          <button class="dark" onclick="runOcr()">2. OCR Documentary Step-Up</button>
+          <button class="sec" onclick="createShareLink()">3. Generate Shareable Link</button>
+          <button class="sec" onclick="retryIdv()">4. Retry Verification</button>
+        </div>
+
+        <pre id="idv-output" style="margin-top:14px;display:none;"></pre>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="margin:0;font-size:16px;">AML / PEP Watchlist Monitor Cases</h2>
+          <div style="display:flex;gap:8px;">
+            <button class="sec" onclick="loadMonitorCases()">Refresh Cases</button>
+            <button class="dark" onclick="rescanMonitor()">Trigger Rescan</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Session ID</th><th>Status</th><th>Risk / Hits</th><th>Action</th></tr>
+          </thead>
+          <tbody id="monitor-body"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="margin:0;font-size:16px;">Debug Info &amp; Webhook Events</h2>
+          <button class="sec" onclick="refreshDebug()">Refresh Debug</button>
+        </div>
+        <pre id="debug-output" style="margin-top:10px;"></pre>
+      </div>
+    </div>
+
+    <script src="/js/client.js"></script>
+    <script src="/js/debuginfo.js"></script>
+  </body>
+</html>

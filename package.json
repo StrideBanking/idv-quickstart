@@ -1,0 +1,15 @@
+{
+  "name": "stridebanking-idv-quickstart",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IDV Quickstart: Fullstack Egyptian National ID Verification, OCR Step-Up, TrustIndex & AML/PEP Monitor",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env index.mjs",
+    "server": "node --env-file-if-exists=.env server.js",
+    "webhook": "node --env-file-if-exists=.env webhookServer.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
