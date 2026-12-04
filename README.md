@@ -1,6 +1,6 @@
 # StrideBanking — Identity Verification & Monitor Quickstart
 
-Full-stack **IDV & Watchlist Monitor** reference application inspired by `plaid/idv-quickstart` and powered by StrideBanking (`/v1/identity/*`).
+Full-stack **IDV & Watchlist Monitor** reference application powered by **StrideBanking** (`/v1/identity/*`).
 
 ## Architecture
 - **`public/`**: Interactive HTML/JS UI (`index.html`, `js/client.js`, `js/debuginfo.js`)
